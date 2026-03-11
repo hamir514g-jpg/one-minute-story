@@ -1,0 +1,772 @@
+/* ==================================================
+   Base Variables & Resets
+================================================== */
+:root {
+    --bg-dark: #101620;
+    --text-main: #ffffff;
+    --text-muted: #a0aab2;
+    
+    --primary-yellow: #f8c544;
+    --primary-blue: #0b6ed7;
+    --primary-red: #d14646;
+
+    --btn-blue: #0076c8;
+    --btn-blue-hover: #005a9e;
+
+    --font-en: 'Poppins', sans-serif;
+    --font-ur: 'Noto Nastaliq Urdu', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-en);
+    -webkit-font-smoothing: antialiased;
+    direction: ltr; /* base is LTR, we handle Urdu via specific text aligns */
+}
+
+/* Utilities */
+.text-ur {
+    font-family: var(--font-ur);
+    direction: rtl;
+    line-height: 2.2;
+    word-spacing: 2px;
+}
+
+.text-en {
+    font-family: var(--font-en);
+}
+
+.text-yellow {
+    color: var(--primary-yellow);
+}
+
+.text-red {
+    color: var(--primary-red);
+}
+
+.yellow-text {
+    color: var(--primary-yellow);
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-lg {
+    margin-top: 2.5rem;
+}
+
+.d-flex { display: flex; }
+.align-items-center { align-items: center; }
+.justify-content-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.space-between { 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==================================================
+   Navbar
+================================================== */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 0;
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+
+/* Logo */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background: url('https://ui-avatars.com/api/?name=One+Minute&background=f8c544&color=fff&rounded=true') no-selected; /* Placeholder if needed */
+}
+
+.logo-icon-container i {
+    position: absolute;
+}
+.logo-clock {
+    font-size: 40px;
+    color: var(--primary-red);
+    top: 5px;
+    left: 10px;
+}
+.logo-book {
+    font-size: 24px;
+    color: #fff;
+    bottom: 0px;
+    right: -5px;
+    background: #000;
+    padding: 6px;
+    border-radius: 50%;
+}
+.logo-check {
+    color: var(--primary-yellow);
+    font-size: 14px;
+    top: 10px;
+    left: 10px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-en {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1;
+    color: #fff;
+}
+
+.brand-sub {
+    background-color: var(--primary-red);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 4px;
+    display: inline-block;
+}
+
+/* Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-item {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    color: var(--text-muted);
+}
+
+/* Actions */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.theme-toggle {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.btn-login {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-signup {
+    background: var(--primary-yellow);
+    color: #000;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: -10px;
+    transform: translateX(10px);
+}
+
+/* ==================================================
+   Main container / Hero
+================================================== */
+.main-wrapper {
+    width: 100%;
+    background: #e9ecef; /* Base fallbak */
+    margin-bottom: 50px;
+}
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 160px 5% 250px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* right to align elements since text is RTL layout mostly */
+    background-color: #0d1217;
+    background-image: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%), url('C:/Users/rana/.gemini/antigravity/brain/9bd14f2b-70ed-4225-a191-6c27b9ae1c95/hero_studying_girl_1773170159359.png');
+    background-size: cover;
+    background-position: center 20%;
+    overflow: hidden;
+}
+
+/* Fake the background a bit more if image not loading smoothly, but it will. */
+
+.hero-content {
+    direction: rtl; /* For Urdu */
+    width: 50%;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-family: var(--font-ur);
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 2;
+    margin-bottom: 10px;
+    word-spacing: 5px;
+}
+
+.hero-subtitle {
+    font-family: var(--font-ur);
+    font-size: 2.5rem;
+    color: #f1f5f9;
+    margin-bottom: 40px;
+    line-height: 2;
+    word-spacing: 3px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    direction: ltr; /* keep buttons flow normal or keep rtl based on image */
+    justify-content: flex-end; /* rtl makes it float to the 'left' visual side, but flex-end works since direction is rtl */
+    flex-wrap: wrap-reverse; 
+}
+
+/* The buttons should be on the left of each other: Blue on left, Yellow on Right */
+
+.btn-blue-glow,
+.btn-yellow-glow {
+    font-family: var(--font-ur);
+    font-size: 1.4rem;
+    padding: 12px 40px 18px; /* Bottom padding for Nastaliq baseline */
+    border-radius: 35px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease;
+    line-height: 1.8;
+}
+
+.btn-blue-glow {
+    background-color: var(--btn-blue);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(0, 118, 200, 0.5);
+}
+
+.btn-yellow-glow {
+    background-color: var(--primary-yellow);
+    color: #000;
+    box-shadow: 0 4px 20px rgba(248, 197, 68, 0.5);
+}
+.btn-yellow-glow i {
+    font-size: 16px;
+}
+
+.btn-blue-glow:hover,
+.btn-yellow-glow:hover {
+    transform: translateY(-2px);
+}
+
+/* Hero Timer graphic */
+.hero-timer {
+    position: absolute;
+    top: 50%;
+    left: 20%;
+    transform: translateY(-50%);
+    width: 160px;
+    height: 160px;
+    z-index: 10;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.time-sec {
+    font-size: 50px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.time-lbl {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+
+/* ==================================================
+   Features Row 
+================================================== */
+.features-row {
+    position: relative;
+    max-width: 1400px;
+    margin: -100px auto 0; /* pulls up overlapping the hero */
+    padding: 0 40px;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background-color: #f1f5f9;
+}
+
+.feature-card h3 {
+    font-family: var(--font-en);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.feature-card p {
+    font-family: var(--font-ur);
+    font-size: 18px;
+    color: #555;
+    line-height: 2;
+}
+
+/* Feature Colors */
+.write-col { color: #f59e0b; }
+.feat-icon.write-col { background: #fef3c7; }
+
+.share-col { color: #3b82f6; }
+.feat-icon.share-col { background: #dbeafe; }
+
+.win-col { color: #eab308; }
+.feat-icon.win-col { background: #fef9c3; }
+
+.battle-col { color: #8b5cf6; }
+.feat-icon.battle-col { background: #ede9fe; }
+
+.audio-col { color: #0ea5e9; }
+.feat-icon.audio-col { background: #e0f2fe; }
+
+.lead-col { color: #f97316; }
+.feat-icon.lead-col { background: #ffedd5; }
+
+/* ==================================================
+   Dashboard Grid Bottom
+================================================== */
+.dashboard-grid {
+    background-color: #e9ecef;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.title-en {
+    color: #000;
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.badge-red {
+    background-color: var(--primary-red);
+    color: #fff;
+    padding: 5px 20px 8px; /* Bottom padding for Nastaliq baseline */
+    border-radius: 20px;
+    font-family: var(--font-ur);
+    font-size: 18px;
+    direction: rtl;
+    margin-left: 15px;
+    line-height: 1.8;
+}
+
+/* Continue Story */
+.left-col {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Challenge Box */
+.challenge-box {
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* match design */
+    border-left: 10px solid #fce8c0;
+    border-bottom: 10px solid #fce8c0;
+    background-color: #fce8c0; 
+}
+
+.countdown-timer {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.time-block {
+    background: #fff;
+    border-radius: 12px;
+    width: 60px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.time-block .val {
+    font-size: 24px;
+    font-weight: 700;
+    color: #000;
+}
+
+.time-block .lbl {
+    font-size: 12px;
+    color: #888;
+}
+
+.btn-start-write {
+    background-color: var(--primary-red);
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(209, 70, 70, 0.4);
+}
+
+/* Continue Banner */
+.continue-banner {
+    position: relative;
+    background-color: #112646;  
+    background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=200&auto=format&fit=crop'); /* Random dark texture */
+    background-size: cover;
+    background-blend-mode: overlay;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 20px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 180px;
+}
+
+.banner-text {
+    font-family: var(--font-ur);
+    color: #fff;
+    font-size: 32px;
+    margin-bottom: 25px;
+    direction: rtl;
+    line-height: 2.2;
+}
+
+.btn-add-line {
+    font-family: var(--font-ur);
+    background-color: #0b6ed7;
+    color: #fff;
+    border: 2px solid transparent;
+    padding: 8px 30px 14px; /* Bottom padding for Nastaliq baseline */
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    align-self: flex-end;
+    line-height: 1.6;
+}
+
+.avatar-stack {
+    position: absolute;
+    bottom: -15px;
+    left: 20px;
+    display: flex;
+    flex-direction: row-reverse; /* overlap direction */
+}
+
+.avatar-stack img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    margin-right: -15px;
+    background-color: #ddd;
+}
+
+/* Right Column */
+.btn-pill-white {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.btn-pill-yellow {
+    background: var(--primary-yellow);
+    color: #000;
+    border: none;
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Top stories row */
+.top-stories-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.story-mini-card {
+    flex: 1;
+    position: relative;
+    border-radius: 15px;
+    height: 140px;
+    overflow: hidden;
+    color: #fff;
+    display: flex;
+    align-items: flex-end;
+}
+
+.bg-story-1 { background: url('https://images.unsplash.com/photo-1498644521473-b3c9fef4c022?q=80&w=400&auto=format&fit=crop') center/cover; }
+.bg-story-2 { background: url('https://images.unsplash.com/photo-1505322022379-7c3353ee6291?q=80&w=400&auto=format&fit=crop') center/cover; }
+.bg-story-3 { background: url('https://images.unsplash.com/photo-1518599427-024eeafb6418?q=80&w=400&auto=format&fit=crop') center/cover; }
+
+.story-mini-card .overlay {
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    z-index: 1;
+}
+
+.story-mini-card .card-content {
+    position: relative;
+    z-index: 2;
+    padding: 15px;
+    width: 100%;
+}
+
+.story-mini-card h4 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.8;
+}
+
+.story-mini-card .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+/* Leaderboard Avatars */
+.leaderboard-leaders {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-top: 40px;
+    align-items: end; /* create the podium effect */
+    height: 200px; /* fixed height to allow vertical offset */
+}
+
+.leader-profile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    padding: 20px 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.mt-down-1 { margin-top: 30px; }
+.mt-down-2 { margin-top: 60px; }
+
+/* In the image, Leaderboard avatars are shown floating on a blurred background, let's style them nicer */
+.leaderboard-leaders {
+    align-items: start;
+    height: auto;
+}
+
+.leader-profile {
+    background: linear-gradient(to bottom, transparent 40px, #fff 40px); /* fake overlap */
+    padding-top: 0;
+    box-shadow: none;
+    background: none;
+    margin-top: 0;
+}
+
+.leader-profile .avatar-lg {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.rank-badge {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    z-index: 3;
+    font-family: var(--font-en);
+}
+
+.r-gold { background-color: var(--primary-yellow); color: #000; }
+.r-silver { background-color: #e0e0e0; color: #000;}
+.r-bronze { background-color: #cd7f32; }
+.r-dark { background-color: #444; }
+
+.r-gold-border { border-color: var(--primary-yellow) !important; }
+.r-gold-text { color: var(--primary-yellow) !important; }
+
+.leader-profile .info {
+    text-align: center;
+    margin-top: 10px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px 10px 10px;
+    width: 100%;
+    margin-top: -30px; /* pull up behind avatar */
+    padding-top: 40px; /* make room */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.leader-profile .name {
+    display: block;
+    font-weight: 700;
+    font-size: 16px;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.leader-profile .likes {
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+}
+
+/* Adjust dark backgrounds for floating cards */
+.leader-profile .info {
+    background: linear-gradient(to bottom, #f0f0f0, #eaeaea);
+}
+.leader-profile:nth-child(even) .info {
+    background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+}

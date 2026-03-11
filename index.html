@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ون منٹ اسٹوری چیلنج - One Minute Story Challenge</title>
+    <meta name="description" content="اپنی کہانی 60 سیکنڈ میں سنائیں! Start writing and telling your 1-minute stories today.">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Brand -->
+            <div class="brand">
+                <div class="logo-icon-container">
+                    <i class="fa-solid fa-clock logo-clock"></i>
+                    <i class="fa-solid fa-book logo-book"></i>
+                    <i class="fa-solid fa-check logo-check"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-en">ONE MINUTE</span>
+                    <span class="brand-sub">STORY CHALLENGE</span>
+                </div>
+            </div>
+            
+            <!-- Center Links -->
+            <ul class="nav-menu">
+                <li class="nav-item active">Home</li>
+                <li class="nav-item">Stories</li>
+                <li class="nav-item">Challenge</li>
+                <li class="nav-item">Leaderboard</li>
+                <li class="nav-item">Submit Story</li>
+                <li class="nav-item">Contact</li>
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="nav-actions">
+                <button class="theme-toggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon text-yellow"></i>
+                </button>
+                <div class="auth-group">
+                    <button class="btn-login">Login</button>
+                    <button class="btn-signup">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-wrapper">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="yellow-text">ون منٹ</span> اسٹوری چیلنج
+                </h1>
+                <p class="hero-subtitle">اپنی کہانی 60 سیکنڈ میں سنائیں!</p>
+                <div class="hero-buttons">
+                    <button class="btn-yellow-glow">
+                        <i class="fa-solid fa-play"></i>
+                        ابھی اسٹوری شروع کریں
+                    </button>
+                    <button class="btn-blue-glow">
+                        ڈیلی چیلنج دیکھیں
+                    </button>
+                </div>
+            </div>
+
+            <!-- Virtual Timer Badge overlay in background -->
+            <div class="hero-timer">
+                <svg class="timer-ring text-red" width="160" height="160">
+                    <circle stroke="rgba(255,255,255,0.2)" stroke-width="6" fill="transparent" r="70" cx="80" cy="80"/>
+                    <circle class="timer-progress" stroke="currentColor" stroke-width="6" stroke-dasharray="440" stroke-dashoffset="100" fill="transparent" r="70" cx="80" cy="80"/>
+                    <circle stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" fill="transparent" r="60" cx="80" cy="80"/>
+                </svg>
+                <div class="timer-text">
+                    <span class="time-sec">60</span>
+                    <span class="time-lbl">SECONDS</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Cards Row -->
+        <section class="features-row">
+            <div class="feature-card">
+                <div class="feat-icon write-col"><i class="fa-solid fa-pencil"></i></div>
+                <h3 class="write-col">Write</h3>
+                <p>60 سیکنڈ میں لکھیں</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon share-col"><i class="fa-solid fa-share-nodes"></i></div>
+                <h3 class="share-col">Share</h3>
+                <p>پوسٹ کریں</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon win-col"><i class="fa-solid fa-trophy"></i></div>
+                <h3 class="win-col">Win</h3>
+                <p>پوائنٹس حاصل کریں</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon battle-col"><i class="fa-solid fa-people-group"></i></div>
+                <h3 class="battle-col">Battle</h3>
+                <p>ووٹ کریں</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon audio-col"><i class="fa-solid fa-microphone-lines"></i></div>
+                <h3 class="audio-col">Audio</h3>
+                <p>کہانی سنیں</p>
+            </div>
+            <div class="feature-card">
+                <div class="feat-icon lead-col"><i class="fa-solid fa-ranking-star"></i></div>
+                <h3 class="lead-col">Leaderboard</h3>
+                <p>اپنا نام دیکھیں</p>
+            </div>
+        </section>
+
+        <!-- Bottom Dashboard Dashboard -->
+        <section class="dashboard-grid">
+            
+            <!-- Left Column -->
+            <div class="left-col">
+                <!-- Today's Challenge -->
+                <div class="section-header align-items-center">
+                    <h2 class="title-en">Today's Challenge</h2>
+                    <span class="badge-red">آج کا موضوع:</span>
+                </div>
+                
+                <div class="challenge-box">
+                    <div class="countdown-timer">
+                        <div class="time-block">
+                            <span class="val">12</span>
+                            <span class="lbl">Hours</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="val">45</span>
+                            <span class="lbl">Mins</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="val">30</span>
+                            <span class="lbl">Secs</span>
+                        </div>
+                    </div>
+                    <button class="btn-start-write">Start Writing &rarr;</button>
+                </div>
+
+                <!-- Continue Story -->
+                <div class="section-header mt-lg">
+                    <h2 class="title-en d-flex align-items-center gap-2">Continue The Story &rarr;</h2>
+                </div>
+                
+                <div class="continue-banner">
+                    <p class="banner-text">ایک رات میں جنگل میں تی گیا...</p>
+                    <button class="btn-add-line">ایک لائن شامل کریں</button>
+                    <!-- Avatars overlaid -->
+                    <div class="avatar-stack">
+                        <img src="https://ui-avatars.com/api/?name=F&background=random" alt="User">
+                        <img src="https://ui-avatars.com/api/?name=M&background=random" alt="User">
+                        <img src="https://ui-avatars.com/api/?name=A&background=random" alt="User">
+                        <img src="https://ui-avatars.com/api/?name=H&background=random" alt="User">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-col">
+                <!-- Top Stories -->
+                <div class="section-header space-between">
+                    <h2 class="title-en">Top Stories</h2>
+                    <button class="btn-pill-white">See All</button>
+                </div>
+                
+                <div class="top-stories-row">
+                    <!-- Story 1 -->
+                    <div class="story-mini-card bg-story-1">
+                        <div class="overlay"></div>
+                        <div class="card-content text-right text-ur">
+                            <h4>زندگی کا سبق</h4>
+                            <div class="meta text-en">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Ali&background=random" alt="Ali" class="avatar-sm">
+                                    <span>Ali</span>
+                                </div>
+                                <div class="likes-info">
+                                    <i class="fa-solid fa-heart text-red"></i> 245
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Story 2 -->
+                    <div class="story-mini-card bg-story-2">
+                        <div class="overlay"></div>
+                        <div class="card-content text-right text-ur">
+                            <h4>ڈراؤنی رات...</h4>
+                            <div class="meta text-en">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Sara&background=random" alt="Sara" class="avatar-sm">
+                                    <span>Sara</span>
+                                </div>
+                                <div class="likes-info">
+                                    <i class="fa-solid fa-heart text-red"></i> 189
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Story 3 -->
+                    <div class="story-mini-card bg-story-3">
+                        <div class="overlay"></div>
+                        <div class="card-content text-right text-ur">
+                            <h4>ایک محبت کی کہانی</h4>
+                            <div class="meta text-en">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Ahmed&background=random" alt="Ahmed" class="avatar-sm">
+                                    <span>Ahmed</span>
+                                </div>
+                                <div class="likes-info">
+                                    <i class="fa-solid fa-heart text-red"></i> 312
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="section-header space-between mt-lg">
+                    <h2 class="title-en">Leaderboard</h2>
+                    <button class="btn-pill-yellow">See Full</button>
+                </div>
+                
+                <div class="leaderboard-leaders">
+                    <!-- Rank 1 -->
+                    <div class="leader-profile">
+                        <div class="rank-badge r-gold">1</div>
+                        <img src="https://ui-avatars.com/api/?name=Ali&background=random&size=100" alt="Ali" class="avatar-lg r-gold-border">
+                        <div class="info text-en">
+                            <span class="name">Ali</span>
+                            <span class="likes r-gold-text">250 Likes</span>
+                        </div>
+                    </div>
+                    <!-- Rank 2 -->
+                    <div class="leader-profile mt-down-1">
+                        <div class="rank-badge r-silver">2</div>
+                        <img src="https://ui-avatars.com/api/?name=Sara&background=random&size=100" alt="Sara" class="avatar-lg">
+                        <div class="info text-en">
+                            <span class="name">Sara</span>
+                            <span class="likes text-white">200 Likes</span>
+                        </div>
+                    </div>
+                    <!-- Rank 3 -->
+                    <div class="leader-profile mt-down-2">
+                        <div class="rank-badge r-bronze">3</div>
+                        <img src="https://ui-avatars.com/api/?name=Ahmed&background=random&size=100" alt="Ahmed" class="avatar-lg">
+                        <div class="info text-en">
+                            <span class="name">Ahmed</span>
+                            <span class="likes text-white">180 Likes</span>
+                        </div>
+                    </div>
+                    <!-- Rank 4 -->
+                    <div class="leader-profile mt-down-1">
+                        <div class="rank-badge r-dark">4</div>
+                        <img src="https://ui-avatars.com/api/?name=Fatima&background=random&size=100" alt="Fatima" class="avatar-lg">
+                        <div class="info text-en">
+                            <span class="name">Fatima</span>
+                            <span class="likes text-white">150 Likes</span>
+                        </div>
+                    </div>
+                    <!-- Rank 5 -->
+                    <div class="leader-profile">
+                        <div class="rank-badge r-dark">5</div>
+                        <img src="https://ui-avatars.com/api/?name=Usman&background=random&size=100" alt="Usman" class="avatar-lg">
+                        <div class="info text-en">
+                            <span class="name">Usman</span>
+                            <span class="likes text-white">130 Likes</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Script that does nothing for now, but provides behavior compatibility with the old app.js -->
+    <script src="app.js"></script>
+</body>
+</html>
